@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameVault Store - Venta de Videojuegos</title>
+  <style>
+    /* VARIABLES DE COLORES Y FUENTES (TEMA GAMER) */
+    :root {
+      --color-principal: #4f46e5;
+      --color-principal-oscuro: #3730a3;
+      --color-boton: #10b981;
+      --color-boton-hover: #059669;
+      --color-acento: #f59e0b;
+      --color-fondo: #0f172a;
+      --color-tarjeta: #1e293b;
+      --color-blanco: #ffffff;
+      --color-texto: #f8fafc;
+      --color-subtexto: #94a3b8;
+      --fuente: system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: var(--fuente);
+    }
+
+    body {
+      background: var(--color-fondo);
+      color: var(--color-texto);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 15px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid #334155;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--color-blanco);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 5px;
+      transition: background 0.3s, transform 0.15s;
+    }
+
+    nav a:hover,
+    nav a.activo-nav {
+      background: var(--color-principal);
+    } 
+        
+    header {
+      height: 350px;
+      background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.85)),
+        url('img/banner-gamer.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--color-blanco);
+      padding: 0 20px;
+      border-bottom: 2px solid var(--color-principal);
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+
+    .botones-header {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      background: var(--color-boton);
+      color: var(--color-blanco);
+      text-decoration: none;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--color-boton-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secundario {
+      background: var(--color-principal);
+    }
+
+    .btn-secundario:hover {
+      background: var(--color-principal-oscuro);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    .seccion {
+      margin-bottom: 55px;
+      scroll-margin-top: 75px;
+    }
+
+    .seccion h2 {
+      text-align: center;
+      color: #818cf8;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .filtros {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-filtro {
+      padding: 8px 18px;
+      border: 2px solid var(--color-principal);
+      background: var(--color-tarjeta);
+      color: var(--color-blanco);
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-filtro:hover,
+    .btn-filtro.activo {
+      background: var(--color-principal);
+      color: var(--color-blanco);
+    }
+
+    .estado-filtro {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--color-subtexto);
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .juego-seleccionado-banner {
+      text-align: center;
+      background: rgba(79, 70, 229, 0.2);
+      color: #c7d2fe;
+      border: 1px solid #6366f1;
+      padding: 10px 16px;
+      border-radius: 8px;
+      margin: 0 auto 22px auto;
+      max-width: 540px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .rejilla-t {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .tarjeta {
+      position: relative;
+      background: var(--color-tarjeta);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      border: 3px solid transparent;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.25s;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    .tarjeta.seleccionada {
+      border-color: var(--color-boton);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .indicador-seleccion {
+      display: none;
+      background: var(--color-boton);
+      color: var(--color-blanco);
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .tarjeta.seleccionada .indicador-seleccion {
+      display: inline-block;
+    }
+
+    .tarjeta.seleccionada .btn-comprar {
+      background: var(--color-acento);
+      color: #0f172a;
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #334155;
+    }
+
+    .tarjeta-contenido {
+      padding: 15px;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: rgba(99, 102, 241, 0.25);
+      color: #a5b4fc;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .tarjeta h3 {
+      margin-bottom: 5px;
+      font-size: 1.15rem;
+      color: var(--color-blanco);
+    }
+
+    .tarjeta p {
+      font-size: 0.9rem;
+      color: var(--color-subtexto);
+      margin-bottom: 15px;
+    }
+
+    .btn-comprar {
+      width: 100%;
+      padding: 9px;
+      background: var(--color-principal);
+      color: var(--color-blanco);
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.15s;
+    }
+
+    .btn-comprar:hover {
+      background: var(--color-boton);
+    }
+
+    .rejilla-ofertas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .oferta-card {
+      background: var(--color-tarjeta);
+      padding: 20px;
+      border-left: 5px solid var(--color-boton);
+      border-radius: 8px;
+    }
+
+    .oferta-card.seleccionada {
+      background: #1e3a2f;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.25);
+    }
+
+    .oferta-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .oferta-card p {
+      font-size: 0.92rem;
+      color: var(--color-subtexto);
+      margin-bottom: 15px;
+    }
+
+    .carnet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      align-items: center;
+      background: var(--color-tarjeta);
+      padding: 25px;
+      border-radius: 10px;
+    }
+
+    .carnet-credencial {
+      background: linear-gradient(135deg, var(--color-principal), #1e1b4b);
+      color: var(--color-blanco);
+      border-radius: 12px;
+      padding: 20px;
+      border-top: 6px solid var(--color-boton);
+    }
+
+    .carnet-encabezado {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .carnet-badge {
+      background: var(--color-acento);
+      color: #0f172a;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .carnet-badge.validado {
+      background: var(--color-boton);
+      color: var(--color-blanco);
+    }
+
+    .carnet-datos p {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .carnet-datos span {
+      opacity: 0.8;
+      font-size: 0.82rem;
+      display: block;
+    }
+
+    .carnet-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .video-box {
+      text-align: center;
+    }
+
+    .subtitulo-video {
+      margin-bottom: 14px;
+      color: #cbd5e1;
+      font-weight: bold;
+    }
+
+    .video-box video {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 10px;
+      background: #000;
+      border: 2px solid #334155;
+    }
+
+    .contacto-box {
+      background: var(--color-tarjeta);
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+    }
+
+    .contacto-box form,
+    .modal-contenido form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: var(--color-blanco);
+      border-radius: 5px;
+    }
+
+    .mensaje-exito {
+      margin-top: 12px;
+      color: #34d399;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 200;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-contenido {
+      background: var(--color-tarjeta);
+      border: 1px solid #475569;
+      padding: 25px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 420px;
+      position: relative;
+      text-align: center;
+    }
+
+    .cerrar-modal {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--color-subtexto);
+    }
+
+    .toast-notificacion {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-left: 5px solid var(--color-boton);
+      border-radius: 6px;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .toast-notificacion.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #020617;
+      border-top: 1px solid #1e293b;
+      color: var(--color-subtexto);
+      text-align: center;
+      padding: 25px 15px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #818cf8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  
+  <nav>
+    <a href="#inicio" class="link-nav activo-nav">Inicio</a>
+    <a href="#catalogo" class="link-nav">Catálogo</a>
+    <a href="#ofertas" class="link-nav">Ofertas</a>
+    <a href="#membresia" class="link-nav">Pase Gamer VIP</a>
+    <a href="#trailer" class="link-nav">Tráiler</a>
+    <a href="#contacto" class="link-nav">Soporte</a>
+  </nav>
+
+  <header id="inicio">
+    <h1>Tu próxima aventura empieza aquí</h1>
+    <p>Claves digitales instantáneas y ediciones físicas de tus videojuegos favoritos</p>
+    <div class="botones-header">
+      <a href="#catalogo" class="btn">Explorar catálogo</a>
+      <a href="#membresia" class="btn btn-secundario">Activar Pase Gamer VIP</a>
+    </div>
+  </header>
+
+  <main>
+    
+    <section id="catalogo" class="seccion">
+      <h2>Catálogo Destacado</h2>
+
+      <div class="filtros">
+        <button class="btn-filtro activo" data-categoria="todos">Todos (4)</button>
+        <button class="btn-filtro" data-categoria="accion">Acción / Combat / Shooter</button>
+        <button class="btn-filtro" data-categoria="mundo_abierto">Mundo Abierto / Sandbox</button>
+        <button class="btn-filtro" data-categoria="mobile">Mobile / Multijugador</button>
+      </div>
+      <p id="estado-filtro" class="estado-filtro">Mostrando: Todos los videojuegos</p>
+
+      <div id="juego-seleccionado-banner" class="juego-seleccionado-banner">
+        Videojuego seleccionado: Ninguno aún
+      </div>
+
+      <div class="rejilla-t">
+      
+        <article class="tarjeta" data-categoria="mundo_abierto" data-juego="Minecraft">
+          <img src="img/minecraft.jpeg" alt="Minecraft">
+          <div class="tarjeta-contenido">
+            <span class="indicador-seleccion">✓ Juego seleccionado: Minecraft</span><br>
+            <span class="etiqueta">Mundo Abierto / Sandbox</span>
+            <h3>Minecraft</h3>
+            <p>PC / Consolas / Móvil | Java & Bedrock Edition</p>
+            <p>PRECIO(9.99$)</p>
+            <button class="btn-comprar" data-producto="Minecraft (Java & Bedrock Edition)" data-juego="Minecraft">Comprar juego</button>
+          </div>
+        </article>
+
+        <article class="tarjeta" data-categoria="mobile" data-juego="Mobile Legends">
+          <img src="img/fdf.jpeg" alt="Mobile Legends">
+          <div class="tarjeta-contenido">
+            <span class="indicador-seleccion">✓ Juego seleccionado: Mobile Legends</span><br>
+            <span class="etiqueta">Mobile / MOBA</span>
+            <h3>Mobile Legends</h3>
+            <p>Android / iOS | 10° Aniversario Especial</p>
+             <p>PRECIO(GRATIS)</p>
+            <button class="btn-comprar" data-producto="Mobile Legends: Bang Bang" data-juego="Mobile Legends">Comprar juego</button>
+          </div>
+        </article>
+
+        <article class="tarjeta" data-categoria="accion" data-juego="Mortal Kombat 11">
+          <img src="img/fsfaghaf.jpeg" alt="Mortal Kombat 11">
+          <div class="tarjeta-contenido">
+            <span class="indicador-seleccion">✓ Juego seleccionado: Mortal Kombat 11</span><br>
+            <span class="etiqueta">Acción / Combat</span>
+            <h3>Mortal Kombat 11 Ultimate</h3>
+            <p>PlayStation / Xbox / PC </p>
+             <p>PRECIO(9.99$)</p>
+            <button class="btn-comprar" data-producto="Mortal Kombat 11 Ultimate" data-juego="Mortal Kombat 11">Comprar juego</button>
+          </div>
+        </article>
+
+        
+        <article class="tarjeta" data-categoria="accion" data-juego="Call of Duty Mobile">
+          <img src="img/WhatsApp Image 2026-11-26 at 6.33.27 PM.jpeg" alt="Call of Duty Mobile">
+          <div class="tarjeta-contenido">
+            <span class="indicador-seleccion">✓ Juego seleccionado: Call of Duty Mobile</span><br>
+            <span class="etiqueta">Acción / Shooter / Mobile</span>
+            <h3>Call of Duty: Mobile</h3>
+            <p>Android / iOS | Puntos de Juego y Pases</p>
+             <p>PRECIO(GRATIS)</p>
+            <button class="btn-comprar" data-producto="Call of Duty: Mobile CP" data-juego="Call of Duty Mobile">Comprar juego</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section id="ofertas" class="seccion ofertas-box">
+      <h2>Ofertas Especiales por Codigo de Canje</h2>
+      <div class="rejilla-ofertas">
+        <div class="oferta-card" data-juego="Pack Cooperativo 2x1">
+          <h3>20% OFF en Pack Amigos</h3>
+          <p>Compra claves para jugar con tu escuadrón y obtén un descuento directo para Minecraft o juegos cooperativos.</p>
+          <button class="btn-comprar" data-producto="Pack Amigos 20% OFF" data-juego="Pack Cooperativo 2x1">Aplicar oferta</button>
+        </div>
+        <div class="oferta-card" data-juego="Pase de Batalla Bundle">
+          <h3>Packs de Monedas y Pases de Batalla</h3>
+          <p>Consigue COD Points, Diamantes en Mobile Legends y contenido extra con bonificación especial de Pase Gamer.</p>
+          <button class="btn-comprar" data-producto="Pase de Batalla Bundle" data-juego="Pase de Batalla Bundle">Ver packs de saldo</button>
+        </div>
+      </div>
+    </section>
+
+  
+    <section id="membresia" class="seccion">
+      <h2>Pase Gamer VIP</h2>
+      <div class="carnet-grid">
+        <div class="carnet-credencial">
+          <div class="carnet-encabezado">
+            <span>GameVault VIP Pass</span>
+            <span class="carnet-badge" id="estado-vip">Inactivo</span>
+          </div>
+          <div class="carnet-datos">
+            <p><span>Gamertag / Jugador</span><strong id="preview-gamertag">Player_One</strong></p>
+            <p><span>Plataforma Principal</span><strong id="preview-plataforma">PC / PlayStation / Xbox / Móvil</strong></p>
+            <p><span>ID de Miembro VIP</span><strong id="preview-id">GV-VIP-2026</strong></p>
+          </div>
+        </div>
+
+        <form id="form-vip" class="carnet-form">
+          <h3>Activa tu Tarjeta de Descuentos</h3>
+          <input type="text" id="input-gamertag" placeholder="Tu Gamertag o Nickname" required>
+          <input type="text" id="input-plataforma" placeholder="Plataforma (PC, PS5, Xbox, Switch, Móvil)" required>
+          <input type="text" id="input-id" placeholder="Código VIP (ej. GV-9942)" required>
+          <button type="submit" class="btn">Vincular Pase VIP</button>
+          <p id="mensaje-vip" class="mensaje-exito"></p>
+        </form>
+      </div>
+    </section>
+
+    
+    <section id="trailer" class="seccion video-box">
+      <h2>Tráiler del Juego Seleccionado</h2>
+      <p id="subtitulo-video" class="subtitulo-video">Selecciona un videojuego para ver su tráiler</p>
+      <video id="reproductor-juego" src="video/minecraft.mp4" controls poster="img/minecraft.jpeg"></video>
+    </section>
+
+    
+    <section id="contacto" class="seccion contacto-box">
+      <h2>Soporte y Pedidos Especiales</h2>
+      <form id="form-contacto">
+        <input type="text" id="nombre" placeholder="Tu nombre o Gamertag" required>
+        <input type="email" id="correo" placeholder="Correo para envío de clave digital" required>
+        <input type="text" id="vip-contacto" placeholder="ID de Miembro VIP (opcional)">
+        <select id="interes" required>
+          <option value="">Selecciona un videojuego de interés...</option>
+          <option value="Minecraft">Minecraft</option>
+          <option value="Mobile Legends">Mobile Legends</option>
+          <option value="Mortal Kombat 11">Mortal Kombat 11</option>
+          <option value="Call of Duty Mobile">Call of Duty Mobile</option>
+        </select>
+        <textarea id="mensaje" rows="3" placeholder="¿Buscas alguna edición coleccionista, recarga o clave de juego?" required></textarea>
+        <button type="submit" class="btn">Enviar consulta</button>
+      </form>
+      <p id="respuesta-form" class="mensaje-exito"></p>
+    </section>
+  </main>
+
+  
+  <div id="modal-compra" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar-modal">&times;</span>
+      <h3>Confirmar Compra Digital</h3>
+      <p id="texto-juego-modal">Has seleccionado un videojuego.</p>
+      <form id="form-modal">
+        <input type="text" id="modal-gamertag" placeholder="Tu Gamertag" required>
+        <input type="email" id="modal-email" placeholder="Correo electrónico para recibir tu clave" required>
+        <input type="text" id="modal-vip" placeholder="ID VIP (opcional)">
+        <select id="modal-plataforma" required>
+          <option value="">Selecciona plataforma...</option>
+          <option value="PC (Steam / Epic / Launcher)">PC (Steam / Epic / Launcher)</option>
+          <option value="PlayStation">PlayStation 4 / 5</option>
+          <option value="Xbox Series X|S">Xbox Series X|S</option>
+          <option value="Android / iOS">Android / iOS</option>
+        </select>
+        <button type="submit" class="btn">Completar pedido</button>
+      </form>
+    </div>
+  </div>
+
+  
+  <div id="toast" class="toast-notificacion"></div>
+
+  <footer>
+    <p><strong>GameVault Store</strong> — Claves originales con entrega inmediata</p>
+    <small>&copy; 2026 GameVault Store. Todos los derechos reservados.</small>
+  </footer>
+
+  <script>
+    const toast = document.getElementById('toast');
+    let temporizadorToast;
+
+    function mostrarAviso(mensaje) {
+      toast.textContent = mensaje;
+      toast.classList.add('visible');
+      clearTimeout(temporizadorToast);
+      temporizadorToast = setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 3000);
+    }
+
+    
+    const enlacesNav = document.querySelectorAll('.link-nav');
+    enlacesNav.forEach((enlace) => {
+      enlace.addEventListener('click', () => {
+        enlacesNav.forEach((item) => item.classList.remove('activo-nav'));
+        enlace.classList.add('activo-nav');
+        mostrarAviso(`Sección: ${enlace.textContent}`);
+      });
+    });
+
+    
+    const botonesFiltro = document.querySelectorAll('.btn-filtro');
+    const tarjetas = document.querySelectorAll('.tarjeta');
+    const estadoFiltro = document.getElementById('estado-filtro');
+
+    botonesFiltro.forEach((boton) => {
+      boton.addEventListener('click', () => {
+        botonesFiltro.forEach((btn) => btn.classList.remove('activo'));
+        boton.classList.add('activo');
+
+        const categoria = boton.getAttribute('data-categoria');
+        let visibles = 0;
+
+        tarjetas.forEach((tarjeta) => {
+          const catTarjeta = tarjeta.getAttribute('data-categoria');
+          if (categoria === 'todos' || categoria === catTarjeta) {
+            tarjeta.style.display = 'block';
+            visibles++;
+          } else {
+            tarjeta.style.display = 'none';
+          }
+        });
+
+        estadoFiltro.textContent = `Género: ${boton.textContent} (${visibles} títulos disponibles)`;
+        mostrarAviso(`Filtro: ${boton.textContent}`);
+      });
+    });
+
+    
+    const formVip = document.getElementById('form-vip');
+    const previewGamertag = document.getElementById('preview-gamertag');
+    const previewPlataforma = document.getElementById('preview-plataforma');
+    const previewId = document.getElementById('preview-id');
+    const estadoVip = document.getElementById('estado-vip');
+    const mensajeVip = document.getElementById('mensaje-vip');
+
+    formVip.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const gamertag = document.getElementById('input-gamertag').value;
+      const plataforma = document.getElementById('input-plataforma').value;
+      const idVip = document.getElementById('input-id').value;
+
+      previewGamertag.textContent = gamertag;
+      previewPlataforma.textContent = plataforma;
+      previewId.textContent = idVip;
+      estadoVip.textContent = 'Activo ✓';
+      estadoVip.classList.add('validado');
+
+      document.getElementById('vip-contacto').value = idVip;
+      document.getElementById('modal-gamertag').value = gamertag;
+      document.getElementById('modal-vip').value = idVip;
+
+      mensajeVip.textContent = `¡Pase VIP ${idVip} vinculado a ${gamertag}!`;
+      mostrarAviso(`Pase Gamer VIP ${idVip} activado`);
+    });
+
+    
+    const reproductorJuego = document.getElementById('reproductor-juego');
+    const subtituloVideo = document.getElementById('subtitulo-video');
+
+    const videosPorJuego = {
+      'Minecraft': {
+        src: 'video/minecraft.mp4',
+        poster: 'img/minecraft.jpeg'
+      },
+      'Mobile Legends': {
+        src: 'video/fudf.mp4',
+        poster: 'img/fdf.jpeg'
+      },
+      'Mortal Kombat 11': {
+        src: 'video/WhatsApp Video 2026-11-26 at 6.48.09 PM.mp4',
+        poster: 'img/fsfaghaf.jpeg'
+      },
+      'Call of Duty Mobile': {
+        src: 'video/gf.mp4',
+        poster: 'img/WhatsApp Image 2026-11-26 at 6.33.27 PM.jpeg'
+      }
+    };
+
+    function actualizarVideoJuego(nombreJuego) {
+      const configVideo = videosPorJuego[nombreJuego];
+      if (!configVideo) return;
+
+      reproductorJuego.pause();
+      reproductorJuego.setAttribute('src', configVideo.src);
+      reproductorJuego.setAttribute('poster', configVideo.poster);
+      reproductorJuego.load();
+      subtituloVideo.textContent = `Tráiler actual: ${nombreJuego}`;
+    }
+
+  
+    const modal = document.getElementById('modal-compra');
+    const textoModal = document.getElementById('texto-juego-modal');
+    const botonesComprar = document.querySelectorAll('.btn-comprar');
+    const ofertasCards = document.querySelectorAll('.oferta-card');
+    const bannerSeleccion = document.getElementById('juego-seleccionado-banner');
+    const selectInteres = document.getElementById('interes');
+    const cerrarModal = document.querySelector('.cerrar-modal');
+
+    function marcarJuegoSeleccionado(nombreJuego, tarjetaPadre, ofertaPadre) {
+      tarjetas.forEach((t) => t.classList.remove('seleccionada'));
+      ofertasCards.forEach((o) => o.classList.remove('seleccionada'));
+
+      if (tarjetaPadre) {
+        tarjetaPadre.classList.add('seleccionada');
+      }
+      if (ofertaPadre) {
+        ofertaPadre.classList.add('seleccionada');
+      }
+
+      if (nombreJuego) {
+        bannerSeleccion.textContent = `Videojuego seleccionado: ${nombreJuego}`;
+        actualizarVideoJuego(nombreJuego);
+
+        for (const opcion of selectInteres.options) {
+          if (nombreJuego.toLowerCase().includes(opcion.value.toLowerCase()) && opcion.value !== '') {
+            selectInteres.value = opcion.value;
+          }
+        }
+      }
+    }
+
+    botonesComprar.forEach((boton) => {
+      boton.addEventListener('click', () => {
+        const producto = boton.getAttribute('data-producto');
+        const juego = boton.getAttribute('data-juego') || producto;
+        const tarjetaPadre = boton.closest('.tarjeta');
+        const ofertaPadre = boton.closest('.oferta-card');
+
+        marcarJuegoSeleccionado(juego, tarjetaPadre, ofertaPadre);
+
+        textoModal.textContent = `Juego seleccionado: ${producto}`;
+        modal.style.display = 'flex';
+        mostrarAviso(`Seleccionaste: ${juego}`);
+      });
+    });
+
+    cerrarModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    
+    const formModal = document.getElementById('form-modal');
+    formModal.addEventListener('submit', (e) => {
+      e.preventDefault();
+      modal.style.display = 'none';
+      mostrarAviso('¡Pedido confirmado! Revisa tu correo para la clave.');
+    });
+
+    const formContacto = document.getElementById('form-contacto');
+    const respuestaForm = document.getElementById('respuesta-form');
+
+    formContacto.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value;
+      respuestaForm.textContent = `¡Listo, ${nombre}! Nuestro equipo gamer responderá pronto.`;
+      mostrarAviso('Consulta enviada al soporte');
+      formContacto.reset();
+    });
+  </script>
+</body>
+</html>
